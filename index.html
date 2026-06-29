@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>2 Năm Yêu Nhau 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- ========== EMAILJS SDK ========== -->
+<!-- Bước 1: Thư viện EmailJS (giữ nguyên, không xóa) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-soft: #fce4ec;
+    --pink-mid: #f48fb1;
+    --pink-warm: #e91e63;
+    --pink-deep: #c2185b;
+    --rose: #ff4081;
+    --milk: #fff8f9;
+    --cream: #fdf0f3;
+    --text-dark: #4a2030;
+    --text-mid: #7b3f55;
+    --text-light: #c2738e;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--milk);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  .floating-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .float-item {
+    position: absolute; top: -40px;
+    animation: floatDown linear infinite;
+    opacity: 0; user-select: none;
+  }
+  @keyframes floatDown {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(20px); opacity: 0; }
+  }
+
+  .page {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 20px 16px 40px;
+    z-index: 10; opacity: 0; pointer-events: none;
+    transition: opacity 0.7s ease;
+    background: linear-gradient(160deg, var(--milk) 0%, #fce4ec22 100%);
+  }
+  .page.active { opacity: 1; pointer-events: all; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-warm), var(--rose));
+    color: #fff; border: none; border-radius: 50px;
+    padding: 14px 36px; font-family: 'Quicksand', sans-serif;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(233,30,99,0.35);
+    transition: transform 0.2s; letter-spacing: 0.5px;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .script-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--pink-warm); line-height: 1.2;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 700;
+    color: var(--text-dark); text-align: center; margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px; color: var(--text-light);
+    text-align: center; margin-bottom: 28px; font-weight: 500;
+  }
+  .pink-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--pink-mid), var(--rose));
+    border-radius: 99px; margin: 0 auto 24px;
+  }
+
+  /* PAGE 1 */
+  #gift-box-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 80vh; text-align: center; gap: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .gift-box {
+    width: 160px; height: 140px; cursor: pointer;
+    filter: drop-shadow(0 8px 24px rgba(233,30,99,0.25));
+    animation: giftBounce 3s ease-in-out infinite;
+  }
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .gift-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px; color: var(--text-dark);
+    line-height: 1.5; max-width: 300px; padding: 0 8px;
+  }
+  #typing-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px; color: var(--pink-warm);
+    min-height: 70px; line-height: 1.4;
+  }
+  .cursor {
+    display: inline-block; width: 2px;
+    background: var(--pink-warm); height: 1.1em;
+    vertical-align: text-bottom; margin-left: 2px;
+    animation: blink 0.8s infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .p1-photos {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px;
+  }
+  .p1-photo {
+    width: 110px; height: 110px; border-radius: 16px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 18px rgba(233,30,99,0.2);
+    opacity: 0; animation: fadeInUp 0.6s ease forwards;
+    background: var(--pink-soft); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p1-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  .p1-photo:nth-child(1) { animation-delay: 0.5s; }
+  .p1-photo:nth-child(2) { animation-delay: 0.9s; }
+  .p1-photo:nth-child(3) { animation-delay: 1.3s; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* PAGE 2 TIMELINE */
+  .timeline-wrap {
+    position: relative; width: 100%; max-width: 420px; padding: 0 8px;
+  }
+  .timeline-line {
+    position: absolute; left: 28px; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--pink-mid) 0%, var(--rose) 100%);
+    border-radius: 99px;
+  }
+  .tl-item {
+    position: relative; padding-left: 64px; margin-bottom: 28px;
+    opacity: 0; transform: translateX(-20px);
+    animation: slideRight 0.5s ease forwards;
+  }
+  @keyframes slideRight { to { opacity: 1; transform: translateX(0); } }
+  .tl-dot {
+    position: absolute; left: 18px; top: 10px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-warm), var(--rose));
+    border: 3px solid #fff;
+    box-shadow: 0 2px 10px rgba(233,30,99,0.35); z-index: 1;
+  }
+  .tl-card {
+    background: #fff; border-radius: 18px; padding: 14px 16px;
+    box-shadow: 0 4px 18px rgba(233,30,99,0.1); border: 1px solid #fce4ec;
+  }
+  .tl-date {
+    font-size: 11px; font-weight: 700; color: var(--pink-warm);
+    letter-spacing: 0.5px; margin-bottom: 4px; text-transform: uppercase;
+  }
+  .tl-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .tl-desc {
+    font-size: 13px; color: var(--text-mid); font-weight: 500;
+    margin-bottom: 10px; line-height: 1.5;
+  }
+
+  .tl-img-wrap {
+    width: 100%; height: 200px; border-radius: 12px;
+    overflow: hidden; background: var(--pink-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .tl-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .tl-footer {
+    margin: 8px 0 4px;
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid #fce4ec;
+    box-shadow: 0 4px 18px rgba(233,30,99,0.08);
+  }
+  .tl-footer-icon { font-size: 32px; margin-bottom: 10px; }
+  .tl-footer-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px; color: var(--pink-warm);
+    line-height: 1.6; margin-bottom: 8px;
+  }
+  .tl-footer-sub {
+    font-size: 13px; color: var(--text-mid);
+    font-weight: 500; line-height: 1.6;
+  }
+
+  /* PAGE 3 LETTER */
+  .letter-wrap {
+    background: #fff9f0; border-radius: 20px; padding: 28px 22px;
+    max-width: 420px; width: 100%;
+    box-shadow: 0 8px 40px rgba(233,30,99,0.1), inset 0 0 0 1px #fce4ec;
+    position: relative; border-top: 5px solid var(--pink-mid);
+  }
+  .letter-wrap::before {
+    content: ''; position: absolute; top: 0; left: 50%;
+    transform: translate(-50%, -50%); width: 40px; height: 40px;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 35 L4 15 Q4 5 14 5 Q18 5 20 10 Q22 5 26 5 Q36 5 36 15 Z' fill='%23e91e63'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  .letter-body { font-size: 15px; color: var(--text-dark); line-height: 1.9; font-weight: 500; }
+  .letter-body p { margin-bottom: 16px; }
+  .heartbeat {
+    display: inline-block; color: var(--rose);
+    animation: heartPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.25); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.15); }
+    56%  { transform: scale(1); }
+  }
+  .letter-signature {
+    font-family: 'Dancing Script', cursive; font-size: 24px;
+    color: var(--pink-warm); text-align: right; margin-top: 12px;
+  }
+
+  /* PAGE 4 POLAROID */
+  .polaroid-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; max-width: 420px; width: 100%; padding: 4px;
+  }
+  .polaroid {
+    background: #fff; padding: 10px 10px 24px; border-radius: 4px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease; cursor: pointer;
+    transform: rotate(var(--rot, -1.5deg));
+  }
+  .polaroid:nth-child(2n) { --rot: 1.8deg; }
+  .polaroid:nth-child(3n) { --rot: -2.5deg; }
+  .polaroid:nth-child(4n) { --rot: 2deg; }
+  .polaroid:nth-child(5n) { --rot: -1deg; }
+  .polaroid:active { transform: rotate(0) scale(1.05); z-index: 5; }
+
+  .polaroid-img {
+    width: 100%; height: 120px; border-radius: 2px;
+    overflow: hidden; margin-bottom: 8px;
+    background: var(--pink-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .polaroid-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  .polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 13px; color: var(--text-mid);
+    text-align: center; font-weight: 600; line-height: 1.4;
+  }
+
+  /* PAGE 5 TIMER */
+  .timer-box {
+    background: linear-gradient(135deg, #fff 0%, #fce4ec 100%);
+    border-radius: 24px; padding: 28px 20px; max-width: 380px; width: 100%;
+    text-align: center; box-shadow: 0 8px 32px rgba(233,30,99,0.15);
+    margin-bottom: 28px; border: 1px solid #fce4ec;
+  }
+  .timer-label {
+    font-size: 13px; color: var(--text-light); font-weight: 600;
+    margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .timer-units { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .timer-unit { display: flex; flex-direction: column; align-items: center; min-width: 58px; }
+  .timer-num {
+    font-size: 36px; font-weight: 700; color: var(--pink-warm);
+    font-family: 'Dancing Script', cursive; line-height: 1;
+  }
+  .timer-text { font-size: 10px; color: var(--text-light); font-weight: 600; margin-top: 4px; text-transform: uppercase; }
+  .timer-sep { font-size: 28px; color: var(--pink-mid); align-self: flex-start; padding-top: 4px; }
+
+  .question-box {
+    font-family: 'Dancing Script', cursive; font-size: 22px;
+    color: var(--text-dark); text-align: center; max-width: 360px;
+    line-height: 1.5; margin-bottom: 32px; padding: 0 8px;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, var(--pink-warm), var(--rose));
+    color: #fff; border: none; border-radius: 50px;
+    padding: 18px 48px; font-family: 'Quicksand', sans-serif;
+    font-size: 18px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(233,30,99,0.4); letter-spacing: 1px;
+    animation: btnGlow 2.5s ease-in-out infinite;
+    margin-bottom: 20px; transition: transform 0.2s;
+  }
+  .btn-yes:active { transform: scale(0.96); }
+  @keyframes btnGlow {
+    0%, 100% { box-shadow: 0 8px 30px rgba(233,30,99,0.4); }
+    50%       { box-shadow: 0 8px 50px rgba(233,30,99,0.7), 0 0 20px rgba(233,30,99,0.3); }
+  }
+  .btn-maybe {
+    position: fixed; background: transparent; color: var(--text-light);
+    border: 1.5px solid var(--pink-mid); border-radius: 50px;
+    padding: 10px 22px; font-family: 'Quicksand', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer; z-index: 100;
+    transition: left 0.3s ease, top 0.3s ease;
+  }
+
+  /* SUCCESS */
+  #success-msg {
+    display: none; flex-direction: column; align-items: center;
+    text-align: center; gap: 16px; padding: 32px 20px; max-width: 360px;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  #success-msg .big-heart { font-size: 72px; animation: heartPulse 1.2s ease-in-out infinite; }
+  #success-msg h2 { font-family: 'Dancing Script', cursive; font-size: 34px; color: var(--pink-warm); }
+  #success-msg p { font-size: 15px; color: var(--text-mid); line-height: 1.7; font-weight: 500; }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px; border-radius: 2px;
+    pointer-events: none; z-index: 9999; animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .next-btn-wrap { margin-top: 24px; display: flex; justify-content: center; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 99px; }
+
+  .tl-item:nth-child(1)  { animation-delay: 0.05s; }
+  .tl-item:nth-child(2)  { animation-delay: 0.10s; }
+  .tl-item:nth-child(3)  { animation-delay: 0.15s; }
+  .tl-item:nth-child(4)  { animation-delay: 0.20s; }
+  .tl-item:nth-child(5)  { animation-delay: 0.25s; }
+  .tl-item:nth-child(6)  { animation-delay: 0.30s; }
+  .tl-item:nth-child(7)  { animation-delay: 0.35s; }
+  .tl-item:nth-child(8)  { animation-delay: 0.40s; }
+  .tl-item:nth-child(9)  { animation-delay: 0.45s; }
+  .tl-item:nth-child(10) { animation-delay: 0.50s; }
+  .tl-item:nth-child(11) { animation-delay: 0.55s; }
+  .tl-item:nth-child(12) { animation-delay: 0.60s; }
+  .tl-item:nth-child(13) { animation-delay: 0.65s; }
+  .tl-item:nth-child(14) { animation-delay: 0.70s; }
+
+  /* COUNTDOWN TO ANNIVERSARY */
+  .countdown-box {
+    background: linear-gradient(135deg, #fff0f8 0%, #fce4ec 100%);
+    border-radius: 24px; padding: 24px 20px; max-width: 380px; width: 100%;
+    text-align: center; box-shadow: 0 8px 32px rgba(233,30,99,0.15);
+    margin-bottom: 24px; border: 1.5px solid #f48fb1;
+    position: relative; overflow: hidden;
+  }
+  .countdown-box::before {
+    content: '✨';
+    position: absolute; top: 10px; left: 14px; font-size: 18px; opacity: 0.4;
+  }
+  .countdown-box::after {
+    content: '✨';
+    position: absolute; top: 10px; right: 14px; font-size: 18px; opacity: 0.4;
+  }
+  .countdown-title {
+    font-size: 13px; color: var(--text-light); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .countdown-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px; color: var(--pink-warm); font-weight: 700;
+    line-height: 1.1; margin-bottom: 4px;
+  }
+  .countdown-sub {
+    font-size: 13px; color: var(--text-mid); font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .countdown-units {
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
+  .cd-num {
+    font-size: 34px; font-weight: 700; color: var(--pink-deep);
+    font-family: 'Dancing Script', cursive; line-height: 1;
+    background: #fff; border-radius: 12px; padding: 6px 10px;
+    box-shadow: 0 2px 10px rgba(233,30,99,0.15);
+    min-width: 54px; display: inline-block;
+  }
+  .cd-text {
+    font-size: 10px; color: var(--text-light); font-weight: 700;
+    margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .cd-today {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px; color: var(--pink-warm);
+    font-weight: 700; line-height: 1.5; padding: 8px 0;
+  }
+  .cd-progress-wrap {
+    width: 100%; height: 8px; background: #fce4ec;
+    border-radius: 99px; overflow: hidden; margin-bottom: 6px;
+  }
+  .cd-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-mid), var(--rose));
+    border-radius: 99px;
+    transition: width 1s ease;
+  }
+  .cd-progress-label {
+    font-size: 11px; color: var(--text-light); font-weight: 600;
+  }
+
+  /* ===== PAGE 6: DRESSCODE & HẸN HÒ ===== */
+  .p6-section {
+    background: #fff; border-radius: 22px; padding: 20px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 22px rgba(233,30,99,0.09);
+    border: 1px solid #fce4ec;
+  }
+  .p6-section-title {
+    font-size: 17px; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .p6-section-sub {
+    font-size: 13px; color: var(--text-light); font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .dresscode-preview {
+    width: 100%; height: 180px; border-radius: 16px;
+    overflow: hidden; margin-bottom: 16px; position: relative;
+  }
+  .dresscode-preview img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+  }
+  .dresscode-preview-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.45));
+    padding: 10px 14px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 17px; color: #fff; font-weight: 600;
+  }
+  .color-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-bottom: 10px;
+  }
+  .swatch {
+    border-radius: 12px; padding: 8px 3px 7px;
+    cursor: pointer; text-align: center;
+    transition: transform 0.18s, box-shadow 0.18s;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .swatch:active { transform: scale(0.95); }
+  .swatch-emoji { font-size: 18px; line-height: 1; }
+  .swatch-name  { font-size: 9.5px; font-weight: 700; line-height: 1.2; }
+  .swatch-active {
+    transform: scale(1.08);
+    box-shadow: 0 4px 18px rgba(233,30,99,0.35);
+    outline: 3px solid var(--pink-warm);
+    outline-offset: 2px;
+  }
+  .color-picked {
+    text-align: center; font-weight: 700;
+    color: var(--pink-warm); padding: 8px 0 0;
+    font-family: 'Dancing Script', cursive; font-size: 18px;
+  }
+  .inspo-strip {
+    display: flex; gap: 8px; margin-bottom: 16px; overflow: hidden;
+    border-radius: 14px;
+  }
+  .inspo-img { flex: 1; height: 90px; overflow: hidden; border-radius: 10px; }
+  .inspo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vibe-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .vibe-card {
+    border-radius: 18px; overflow: hidden; cursor: pointer;
+    border: 2.5px solid #fce4ec;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    background: #fff;
+  }
+  .vibe-card:active { transform: scale(0.98); }
+  .vibe-active {
+    border-color: var(--pink-warm) !important;
+    box-shadow: 0 6px 24px rgba(233,30,99,0.22);
+  }
+  .vibe-img-wrap { width: 100%; height: 150px; overflow: hidden; position: relative; }
+  .vibe-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.4s ease;
+  }
+  .vibe-card:hover .vibe-img-wrap img { transform: scale(1.05); }
+  .vibe-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.45));
+    display: flex; align-items: flex-end; padding: 10px 14px;
+  }
+  .vibe-icon { font-size: 28px; }
+  .vibe-body { padding: 12px 14px 14px; }
+  .vibe-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+  .vibe-desc  { font-size: 12px; color: var(--text-light); font-weight: 600; margin-bottom: 10px; }
+  .vibe-list  { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .vibe-list li {
+    font-size: 12px; color: var(--text-mid); font-weight: 600;
+    background: #fdf0f5; border-radius: 8px; padding: 5px 10px;
+  }
+  .plan-summary {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border-radius: 22px; padding: 24px 20px; text-align: center;
+    border: 2px solid var(--pink-mid);
+    box-shadow: 0 8px 32px rgba(233,30,99,0.18);
+    animation: fadeInUp 0.5s ease forwards;
+  }
+  .plan-heart { font-size: 40px; margin-bottom: 8px; }
+  .plan-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px; color: var(--pink-warm); margin-bottom: 14px;
+  }
+  .plan-row {
+    display: flex; align-items: center; gap: 10px; justify-content: center;
+    font-size: 14px; color: var(--text-dark); font-weight: 600; margin-bottom: 10px;
+  }
+  .plan-dot { width: 22px; height: 22px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .plan-icon-sm { font-size: 22px; }
+  .plan-note {
+    font-family: 'Dancing Script', cursive;
+    font-size: 17px; color: var(--text-mid); margin-top: 14px; line-height: 1.5;
+  }
+
+    .float-item, .gift-box, .heartbeat, .btn-yes, .confetti-piece, .tl-item, .p1-photo {
+      animation: none !important; opacity: 1 !important; transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-bg" id="floatingBg"></div>
+
+<!-- ========== PAGE 1 ========== -->
+<div class="page active" id="page1">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; width:100%;">
+
+    <div id="gift-box-wrap">
+      <div class="gift-box" onclick="openGift()">
+        <svg viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="65" width="130" height="70" rx="8" fill="#fce4ec"/>
+          <rect x="15" y="65" width="130" height="70" rx="8" stroke="#f48fb1" stroke-width="2"/>
+          <rect x="8" y="50" width="144" height="22" rx="6" fill="#f48fb1"/>
+          <rect x="8" y="50" width="144" height="22" rx="6" stroke="#e91e63" stroke-width="2"/>
+          <rect x="73" y="50" width="14" height="85" fill="#e91e63" opacity="0.7"/>
+          <path d="M80 50 C60 25 30 30 38 45 C46 55 68 48 80 50Z" fill="#e91e63"/>
+          <path d="M80 50 C100 25 130 30 122 45 C114 55 92 48 80 50Z" fill="#e91e63"/>
+          <circle cx="80" cy="50" r="8" fill="#c2185b"/>
+          <text x="80" y="105" text-anchor="middle" font-size="28" fill="#e91e63" opacity="0.5">♥</text>
+        </svg>
+      </div>
+      <div class="gift-label">
+        Gửi người anh luôn nhớ...<br/>
+        <span style="font-size:17px; color:var(--text-mid); font-family:'Quicksand',sans-serif; font-weight:500;">
+          Anh biết bây giờ có thể không phải lúc tốt nhất để nói. Nhưng có những điều anh không muốn để lâu hơn nữa. Em có muốn cùng anh nhìn lại một chút không?
+        </span>
+      </div>
+      <button class="btn-primary" onclick="openGift()">💌 Mở ra xem nào</button>
+    </div>
+
+    <div id="typing-reveal" style="display:none; flex-direction:column; align-items:center; gap:20px; width:100%; max-width:400px; animation: fadeIn 0.8s ease forwards;">
+      <div class="script-title" style="font-size:36px; margin-top:16px;">💕</div>
+      <div id="typing-text"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="p1-photos">
+        <div class="p1-photo"><img src="https://i.ibb.co/gLZjM6CF/IMG-1055.jpg" alt="ảnh 1" /></div>
+        <div class="p1-photo"><img src="https://i.ibb.co/4RD8fL2q/IMG-3749.jpg" alt="ảnh 2" /></div>
+        <div class="p1-photo"><img src="https://i.ibb.co/x8jN4BHV/IMG-5055.jpg" alt="ảnh 3" /></div>
+      </div>
+      <div class="next-btn-wrap">
+        <button class="btn-primary" onclick="goToPage(2)">Tiếp tục →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE 2: TIMELINE ========== -->
+<div class="page" id="page2">
+  <div style="width:100%; max-width:460px; padding-top:20px;">
+    <div class="section-title">🗓️ Hành trình của chúng mình</div>
+    <div class="subtitle">Nhìn lại mới thấy — chúng mình đã đi qua nhiều thứ lắm...</div>
+    <div class="pink-divider"></div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-line"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">25/05/2024</div>
+          <div class="tl-title">✨ Định mệnh bắt đầu</div>
+          <div class="tl-desc">Ngày đầu tiên chúng mình gặp nhau — một cuộc gặp gỡ thay đổi mọi thứ.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/1Y1k1gww/IMG-0151.jpg" alt="gặp nhau lần đầu" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">05/06/2024</div>
+          <div class="tl-title">🍋 Kem chanh Hồ Hoàn Kiếm</div>
+          <div class="tl-desc">Lần đầu tiên cùng nhau đi ăn kem chanh — ngọt ngào như chính khoảnh khắc ấy.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/g5WvQHx/IMG-0355.jpg" alt="kem chanh hồ gươm" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">14/07/2024</div>
+          <div class="tl-title">💞 Ngày chúng mình bắt đầu yêu nhau</div>
+          <div class="tl-desc">Ngày anh dũng cảm nhất cuộc đời — và may mắn nhất khi em gật đầu.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/jPvswL5G/IMG-0945.jpg" alt="ngày yêu nhau" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">15/09/2024</div>
+          <div class="tl-title">🏛️ Văn Miếu Quốc Tử Giám</div>
+          <div class="tl-desc">Dạo Văn Miếu cùng em và quay video tư liệu — vừa học vừa có nhau.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/0VKYmVK7/IMG-1636.jpg" alt="văn miếu" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">24/11/2024</div>
+          <div class="tl-title">⚔️ Bảo tàng Lịch sử Quân sự</div>
+          <div class="tl-desc">Khám phá Bảo tàng Lịch sử Quân sự Việt Nam — học sử mà vẫn thấy vui.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/zHB8HH4L/IMG-3332.jpg" alt="bảo tàng" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">16/12/2024</div>
+          <div class="tl-title">🌌 Công viên Thiên văn học</div>
+          <div class="tl-desc">Buổi hẹn hò lãng mạn dưới những vì sao — nơi ước mơ và tình yêu gặp nhau.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/Y4JhJWN9/IMG-3760.jpg" alt="công viên thiên văn" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">24/12/2024</div>
+          <div class="tl-title">🍦 Kem Tràng Tiền & dạo Hồ Gươm</div>
+          <div class="tl-desc">Đêm lung linh, kem ngọt lịm — bên cạnh người anh thương nhất.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/7tGtD96G/IMG-3971.jpg" alt="giáng sinh" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">01/01/2025</div>
+          <div class="tl-title">🎆 Đón giao thừa cùng nhau</div>
+          <div class="tl-desc">Giây phút thiêng liêng bước sang năm mới — bên em là điều anh trân trọng nhất.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/B56kWpcq/IMG-4124.jpg" alt="giao thừa" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">22/01/2025</div>
+          <div class="tl-title">👘 Áo dài Công viên Yên Sở</div>
+          <div class="tl-desc">Em thướt tha trong tà áo dài — đẹp nhất cái buổi sáng hôm ấy.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/ccSSQ0DJ/IMG-4893.jpg" alt="áo dài yên sở" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">26/04/2025</div>
+          <div class="tl-title">☕ Đi cafe học bài cùng em</div>
+          <div class="tl-desc">Những ngày bận rộn nhưng vẫn có nhau — góc nhỏ nào cũng thấy ấm.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/Q7dQw74h/IMG-0836.jpg" alt="học bài cafe" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">01/05/2025</div>
+          <div class="tl-title">🎂 Sinh nhật em yêu</div>
+          <div class="tl-desc">Ngày đặc biệt nhất — anh được đón sinh nhật cùng em, hạnh phúc nhất thế giới!</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/fzkxW6vs/IMG-6760.jpg" alt="sinh nhật" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">12/07/2025</div>
+          <div class="tl-title">🎞️ Photo Booth đáng yêu</div>
+          <div class="tl-desc">Lưu giữ những khoảnh khắc tinh nghịch và ngọt ngào bên nhau trong chiếc Photo Booth.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/5xhrBHgQ/IMG-9633.jpg" alt="photo booth" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">02/08/2025</div>
+          <div class="tl-title">💦 Công viên nước</div>
+          <div class="tl-desc">Quẩy hết mình ở Công viên nước — vui đến mức quên cả mệt.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/21Ynmvg0/IMG-9262.jpg" alt="công viên nước" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">14/11/2025</div>
+          <div class="tl-title">🎬 Đi xem phim cùng nhau</div>
+          <div class="tl-desc">Cùng nhau đi xem phim — kỷ niệm thật đặc biệt mà anh sẽ mãi nhớ.</div>
+          <div class="tl-img-wrap"><img src="https://i.ibb.co/KpV8y5J8/IMG-8330.jpg" alt="xem phim" loading="lazy" /></div>
+        </div>
+      </div>
+
+    </div><!-- end timeline-wrap -->
+
+    <div class="tl-footer">
+      <div class="tl-footer-icon">🌸</div>
+      <div class="tl-footer-text">
+        "Và còn rất nhiều khoảnh khắc nữa<br/>mà anh chưa thể kể ra hết..."
+      </div>
+      <div class="tl-footer-sub">
+        Những lần cùng nhau ngồi im lặng mà không thấy lạ.<br/>
+        Những chiều trời đổ mưa và chúng mình vẫn không muốn về.<br/>
+        Những tin nhắn gửi lúc 2 giờ sáng vì không ngủ được.<br/>
+        Những điều nhỏ bé — nhưng chính chúng làm nên tất cả.<br/>
+        <br/>
+        <span style="color: var(--pink-warm); font-weight:700;">Mỗi kỷ niệm đó, với anh, đều là vô giá. 💕</span>
+      </div>
+    </div>
+
+    <div class="next-btn-wrap">
+      <button class="btn-primary" onclick="goToPage(3)">Xem tiếp →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE 3: THƯ TÌNH ========== -->
+<div class="page" id="page3">
+  <div style="width:100%; max-width:460px; padding-top:20px;">
+    <div class="script-title" style="font-size:32px; text-align:center; margin-bottom:6px;">💌 Có điều anh muốn nói với em</div>
+    <div class="subtitle">Không phán xét, không đổ lỗi — chỉ là thật lòng</div>
+    <div class="pink-divider"></div>
+    <div class="letter-wrap">
+      <div class="letter-body">
+        <p>Em <span class="heartbeat">♥</span></p>
+        <p>Anh không gửi cái này để nói ai đúng ai sai. Thật ra anh cũng không còn muốn nghĩ theo kiểu đó nữa.</p>
+        <p>Anh gửi vì anh nhớ em. Nhớ thật sự — không phải kiểu nhớ cho có, mà là kiểu nhớ khiến anh hay vô tình nhìn vào những chỗ chúng mình từng đi qua và thấy có gì đó trống trống.</p>
+        <p>Anh biết chúng mình đều có những lúc không phải phiên bản tốt nhất của mình. Anh cũng vậy — anh không phủ nhận điều đó. Có những lúc anh đã không đủ kiên nhẫn, không đủ chú ý, không nói ra những điều lẽ ra nên nói sớm hơn.</p>
+        <p>Nhưng nhìn lại tất cả những khoảnh khắc vừa rồi — những buổi đi ăn kem, những lần chụp ảnh cùng nhau, những chiều lang thang không có đích đến rõ ràng — anh thấy mình đã được rất nhiều. <span class="heartbeat">♥</span></p>
+        <p>Anh không biết chuyện gì sẽ xảy ra tiếp theo, và anh không muốn ép em phải quyết định bất cứ điều gì. Anh chỉ muốn em biết rằng — với anh, những gì chúng mình có không phải thứ có thể dễ dàng bỏ đi.</p>
+        <p>Không ai hoàn hảo. Không mối quan hệ nào không có vết nứt. Nhưng vết nứt không có nghĩa là đã vỡ. <span class="heartbeat">♥</span></p>
+        <p>Nếu em cũng cảm thấy rằng những gì chúng mình có đáng để thử thêm một lần nữa — anh ở đây. Không vội, không ép. Chỉ là anh muốn em biết rằng anh vẫn muốn cùng em bước tiếp.</p>
+      </div>
+      <div class="letter-signature">Vẫn là anh, mãi mãi 💕</div>
+    </div>
+    <div class="next-btn-wrap">
+      <button class="btn-primary" onclick="goToPage(4)">Xem tiếp →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE 4: POLAROID ========== -->
+<div class="page" id="page4">
+  <div style="width:100%; max-width:460px; padding-top:20px;">
+    <div class="section-title">💝 Những mảnh ghép nhỏ</div>
+    <div class="subtitle">làm nên hạnh phúc lớn của chúng mình</div>
+    <div class="pink-divider"></div>
+    <div class="polaroid-grid">
+
+      <div class="polaroid">
+        <div class="polaroid-img"><img src="https://i.ibb.co/9kkVBQyx/IMG-8817.jpg" alt="dookki" loading="lazy" /></div>
+        <div class="polaroid-caption">Dookki cùng nhau 🍲</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img"><img src="https://i.ibb.co/x82bJHKz/IMG-1189.jpg" alt="hồ linh đàm" loading="lazy" /></div>
+        <div class="polaroid-caption">Ngồi tán chuyện bên Hồ Linh Đàm 🌊</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img"><img src="https://i.ibb.co/wZRgVncp/IMG-0168.jpg" alt="dắt xe" loading="lazy" /></div>
+        <div class="polaroid-caption">Dắt xe tìm chỗ sửa lốp — mệt mà vui! 🚲</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img"><img src="https://i.ibb.co/8LzXyVDN/z7985060448890-2c6a20fd55165c737f6e3f9f05007aa5.jpg" alt="nấu ăn" loading="lazy" /></div>
+        <div class="polaroid-caption">Những bữa cơm giản dị tự nấu 🍳</div>
+      </div>
+
+      <div class="polaroid" style="grid-column: span 2; --rot: 0.5deg;">
+        <div class="polaroid-img" style="height:150px;"><img src="https://i.ibb.co/YT40zk3Z/z7985075417976-9cb0563fdcea78e1b44eb6342b46b778.jpg" alt="đám cưới" loading="lazy" /></div>
+        <div class="polaroid-caption">Xúng xính váy áo đi đám cưới cùng nhau 💍</div>
+      </div>
+
+    </div>
+    <div class="next-btn-wrap">
+      <button class="btn-primary" onclick="goToPage(5)">Xem tiếp →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE 5: FINAL ========== -->
+<div class="page" id="page5">
+  <div style="width:100%; max-width:420px; padding-top:20px; display:flex; flex-direction:column; align-items:center;">
+
+    <div class="script-title" style="font-size:32px; text-align:center; margin-bottom:6px;">⏳ Chúng mình đã có</div>
+    <div class="subtitle">tất cả những khoảnh khắc này bên nhau...</div>
+    <div class="pink-divider"></div>
+
+    <div class="timer-box">
+      <div class="timer-label">💕 Kể từ ngày 14/07/2024</div>
+      <div class="timer-units">
+        <div class="timer-unit">
+          <span class="timer-num" id="t-days">000</span>
+          <span class="timer-text">Ngày</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <span class="timer-num" id="t-hours">00</span>
+          <span class="timer-text">Giờ</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <span class="timer-num" id="t-mins">00</span>
+          <span class="timer-text">Phút</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <span class="timer-num" id="t-secs">00</span>
+          <span class="timer-text">Giây</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN ĐẾN KỶ NIỆM 2 NĂM -->
+    <div class="countdown-box" id="countdownBox">
+      <div class="countdown-title">🗓️ Còn bao lâu nữa đến</div>
+      <div class="countdown-date">14 / 07 / 2026</div>
+      <div class="countdown-sub">Kỷ niệm 2 năm của chúng mình 💕</div>
+      <div class="countdown-units" id="cdUnits">
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-days">--</span>
+          <span class="cd-text">Ngày</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-hours">--</span>
+          <span class="cd-text">Giờ</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-mins">--</span>
+          <span class="cd-text">Phút</span>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-secs">--</span>
+          <span class="cd-text">Giây</span>
+        </div>
+      </div>
+      <!-- Hiển thị khi đúng ngày kỷ niệm -->
+      <div class="cd-today" id="cdToday" style="display:none;">
+        🎉 Hôm nay là ngày kỷ niệm 2 năm của chúng mình! 🎉
+      </div>
+      <!-- Progress bar -->
+      <div class="cd-progress-wrap">
+        <div class="cd-progress-bar" id="cdBar"></div>
+      </div>
+      <div class="cd-progress-label" id="cdProgressLabel"></div>
+    </div>
+
+    <div id="question-section">
+      <div class="question-box">
+        "Không ai trong chúng mình hoàn hảo.<br/>
+        Nhưng những gì chúng mình có là thật.<br/><br/>
+        Em đồng ý cùng ảnh bắt đầu hành trình mới nhé,<br/>
+        lần này hiểu nhau hơn một chút?" 💌
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <button class="btn-yes" onclick="sayYes()">💖 Em đồng ý!</button>
+        <span style="font-size:12px; color:var(--text-light); font-weight:500;">hoặc...</span>
+        <button class="btn-maybe" id="btnMaybe" onmouseenter="runAway(event)" ontouchstart="runAway(event)">
+          Cần thêm thời gian... 🤔
+        </button>
+      </div>
+    </div>
+
+    <div id="success-msg">
+      <div class="big-heart">💖</div>
+      <h2>Cảm ơn em...</h2>
+      <p>Anh hứa lần này sẽ lắng nghe nhiều hơn,<br/>
+      hiểu em nhiều hơn, và trân trọng những gì chúng mình có nhiều hơn.<br/><br/>
+      Chúng mình sẽ ổn thôi em ơi 💕</p>
+      <div class="script-title" style="font-size:28px;">Cùng nhau bước tiếp ✨</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== PAGE 6: DRESSCODE & KẾ HOẠCH HẸN HÒ ========== -->
+<div class="page" id="page6">
+  <div style="width:100%; max-width:460px; padding-top:20px; padding-bottom:40px;">
+
+    <!-- HEADER -->
+    <div class="script-title" style="font-size:30px; text-align:center; margin-bottom:4px;">✨ Lên kế hoạch thôi!</div>
+    <div class="subtitle">Chúng mình sẽ đi đâu, mặc gì nhỉ? 💕</div>
+    <div class="pink-divider"></div>
+
+    <!-- ===== DRESSCODE ===== -->
+    <div class="p6-section">
+      <div class="p6-section-title">👗 Dresscode của chúng mình</div>
+      <div class="p6-section-sub">Chọn màu sắc chúng mình sẽ mặc chung nhé</div>
+
+      <!-- Preview hình đôi mặc dresscode -->
+      <div class="dresscode-preview">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&q=80" alt="couple outfit" />
+        <div class="dresscode-preview-overlay">
+          <span>Couple outfit goals 💑</span>
+        </div>
+      </div>
+
+      <div class="color-grid" id="colorGrid"></div>
+      <div class="color-picked" id="colorPicked" style="display:none;"></div>
+    </div>
+
+    <!-- ===== HOẠT ĐỘNG ===== -->
+    <div class="p6-section">
+      <div class="p6-section-title">🗺️ Chúng mình sẽ làm gì?</div>
+      <div class="p6-section-sub">Chọn kiểu hẹn hò em muốn — anh lo hết!</div>
+
+      <!-- Ảnh gợi cảm hứng -->
+      <div class="inspo-strip">
+        <div class="inspo-img"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80" alt="nature" /></div>
+        <div class="inspo-img"><img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=400&q=80" alt="cafe" /></div>
+        <div class="inspo-img"><img src="https://images.unsplash.com/photo-1519974719765-e6559eac2575?w=400&q=80" alt="travel" /></div>
+      </div>
+
+      <div class="vibe-wrap" id="vibeWrap"></div>
+    </div>
+
+    <!-- ===== TỔNG KẾT ===== -->
+    <div class="plan-summary" id="planSummary" style="display:none;"></div>
+
+  </div>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ============================================================
+// CẤU HÌNH EMAILJS — CHỈ SỬA 3 DÒNG NÀY
+// ============================================================
+const EMAILJS_PUBLIC_KEY  = 'QhbalH0ibrEbuXvDt';
+const EMAILJS_SERVICE_ID  = 'service_ghe2us8';
+const EMAILJS_TEMPLATE_ID = 'template_4rktz54';
+// ============================================================
+
+// Khởi tạo EmailJS
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+// FLOATING HEARTS
+(function() {
+  const bg = document.getElementById('floatingBg');
+  const items = ['♥','❤','💕','🌸','✿','💗','🌺','💖','❣','🌷'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'float-item';
+    el.textContent = items[Math.floor(Math.random() * items.length)];
+    const size = 12 + Math.random() * 14;
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      font-size: ${size}px;
+      animation-duration: ${7 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 8}s;
+      color: hsl(${330 + Math.random() * 30}, 70%, ${65 + Math.random() * 20}%);
+    `;
+    bg.appendChild(el);
+  }
+})();
+
+// PAGE NAV
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById('page' + n);
+  if (t) { t.classList.add('active'); t.scrollTop = 0; }
+  if (n === 5) startTimer();
+  if (n === 6) initPage6();
+}
+
+// OPEN GIFT
+function openGift() {
+  const wrap = document.getElementById('gift-box-wrap');
+  const reveal = document.getElementById('typing-reveal');
+  wrap.style.opacity = '0';
+  wrap.style.transform = 'scale(0.8)';
+  wrap.style.transition = 'opacity 0.5s, transform 0.5s';
+  setTimeout(() => {
+    wrap.style.display = 'none';
+    reveal.style.display = 'flex';
+    startTyping();
+  }, 500);
+}
+
+// TYPING
+const typingText = '2 năm... Nhiều kỷ niệm quá để chỉ để yên như vậy.';
+let typingIndex = 0;
+function startTyping() {
+  const el = document.getElementById('typed');
+  if (typingIndex < typingText.length) {
+    el.textContent += typingText[typingIndex++];
+    setTimeout(startTyping, 60);
+  }
+}
+
+// TIMER (đếm thời gian đã bên nhau)
+const startDate = new Date('2024-07-14T00:00:00');
+const anniversaryDate = new Date('2026-07-14T00:00:00'); // Kỷ niệm 2 năm
+
+function startTimer() { updateTimer(); setInterval(updateTimer, 1000); }
+
+function updateTimer() {
+  const now = new Date();
+
+  // === Đồng hồ đếm lên (đã bên nhau) ===
+  const diff = now - startDate;
+  const s = Math.floor(diff / 1000);
+  document.getElementById('t-days').textContent  = String(Math.floor(s / 86400)).padStart(3, '0');
+  document.getElementById('t-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+  document.getElementById('t-mins').textContent  = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  document.getElementById('t-secs').textContent  = String(s % 60).padStart(2, '0');
+
+  // === Đếm ngược đến kỷ niệm 2 năm ===
+  const remain = anniversaryDate - now;
+
+  if (remain <= 0) {
+    // Đúng ngày kỷ niệm hoặc đã qua
+    document.getElementById('cdUnits').style.display = 'none';
+    document.getElementById('cdToday').style.display = 'block';
+    document.getElementById('cdBar').style.width = '100%';
+    document.getElementById('cdProgressLabel').textContent = '🎉 Đúng ngày rồi!';
+  } else {
+    const rs = Math.floor(remain / 1000);
+    document.getElementById('cd-days').textContent  = String(Math.floor(rs / 86400)).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(Math.floor((rs % 86400) / 3600)).padStart(2, '0');
+    document.getElementById('cd-mins').textContent  = String(Math.floor((rs % 3600) / 60)).padStart(2, '0');
+    document.getElementById('cd-secs').textContent  = String(rs % 60).padStart(2, '0');
+
+    // Progress bar: tổng từ ngày yêu → 2 năm = 731 ngày
+    const totalMs  = anniversaryDate - startDate;
+    const passedMs = now - startDate;
+    const pct = Math.min(100, Math.max(0, (passedMs / totalMs) * 100));
+    document.getElementById('cdBar').style.width = pct.toFixed(2) + '%';
+
+    const daysLeft = Math.ceil(remain / 86400000);
+    document.getElementById('cdProgressLabel').textContent =
+      `Đã đi được ${pct.toFixed(1)}% hành trình 2 năm 💕`;
+  }
+}
+
+
+// NÚT TRỐN
+function runAway(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnMaybe');
+  const margin = 16;
+  const newX = margin + Math.random() * (window.innerWidth  - btn.offsetWidth  - margin * 2);
+  const newY = margin + Math.random() * (window.innerHeight - btn.offsetHeight - margin * 2);
+  btn.style.left = newX + 'px';
+  btn.style.top  = newY + 'px';
+}
+
+// Helper gửi email — dùng lại ở nhiều chỗ
+function sendEmail(params) {
+  if (
+    EMAILJS_PUBLIC_KEY  === 'YOUR_PUBLIC_KEY'  ||
+    EMAILJS_SERVICE_ID  === 'YOUR_SERVICE_ID'  ||
+    EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID'
+  ) return; // chưa cấu hình, bỏ qua
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+    .catch(err => console.warn('EmailJS error:', err));
+}
+
+// SAY YES — email 1: xác nhận đồng ý → rồi chuyển trang 6
+function sayYes() {
+  launchConfetti();
+  document.getElementById('question-section').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'flex';
+
+  const thoiDiem = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+
+  sendEmail({
+    subject:    '💖 Cô ấy đồng ý rồi! Cùng nhau bước tiếp thôi!',
+    thong_bao:  '💕 Cô ấy đã bấm "Em đồng ý!" — trái tim anh đang rung lắm đó!',
+    thoi_diem:  thoiDiem,
+    dresscode:  '(chưa chọn — cô ấy đang ở trang kế hoạch)',
+    hoat_dong:  '(chưa chọn — cô ấy đang ở trang kế hoạch)',
+    chi_tiet:   'Cô ấy vừa đồng ý tiếp tục hành trình cùng bạn. Chờ email tiếp theo để biết cô ấy muốn mặc gì và đi đâu nhé! 🎉',
+  });
+
+  // Sau 2.8 giây tự chuyển sang trang lên kế hoạch
+  setTimeout(() => goToPage(6), 2800);
+}
+
+/* ===== PAGE 6: DRESSCODE & HẸN HÒ ===== */
+let selectedColor = null;
+let selectedDate  = null;
+let selectedVibe  = null;
+
+const dresscodeColors = [
+  // Hàng 1
+  { name:'Trắng tinh',    hex:'#FFFFFF', border:'#e0c8d0', text:'#7b3f55', emoji:'🤍' },
+  { name:'Hồng nhạt',    hex:'#FFD6E0', border:'#f48fb1', text:'#c2185b', emoji:'🌸' },
+  { name:'Be/Nude',       hex:'#F5E6D3', border:'#d4b896', text:'#7a5c3e', emoji:'🍂' },
+  { name:'Vàng kem',     hex:'#FEF9E7', border:'#f7dc6f', text:'#9a7d0a', emoji:'🌼' },
+  // Hàng 2
+  { name:'Xanh pastel',  hex:'#D6EAF8', border:'#85c1e9', text:'#1a5276', emoji:'💙' },
+  { name:'Xanh mint',    hex:'#D5F5E3', border:'#82e0aa', text:'#1e8449', emoji:'🌿' },
+  { name:'Tím lavender', hex:'#E8DAEF', border:'#c39bd3', text:'#6c3483', emoji:'💜' },
+  { name:'Đỏ đất',       hex:'#F2D7D5', border:'#e59866', text:'#784212', emoji:'🍁' },
+  // Hàng 3
+  { name:'Xám khói',     hex:'#EAECEE', border:'#abb2b9', text:'#2c3e50', emoji:'🩶' },
+  { name:'Hồng san hô',  hex:'#FADADD', border:'#f1948a', text:'#922b21', emoji:'🪸' },
+  { name:'Xanh navy',    hex:'#D4E6F1', border:'#5dade2', text:'#1a5276', emoji:'🫐' },
+  { name:'Cam đào',      hex:'#FDEBD0', border:'#f0a500', text:'#784212', emoji:'🍑' },
+  // Hàng 4
+  { name:'Xanh bạc hà',  hex:'#E8F8F5', border:'#76d7c4', text:'#0e6655', emoji:'🩵' },
+  { name:'Nâu socola',   hex:'#EDBB99', border:'#ca6f1e', text:'#4a235a', emoji:'🍫' },
+  { name:'Hồng cánh sen',hex:'#F9EBEA', border:'#e74c3c', text:'#922b21', emoji:'🌺' },
+  { name:'Đen thanh lịch',hex:'#D5D8DC', border:'#717d7e', text:'#1c2833', emoji:'🖤' },
+];
+
+const dateIdeas = [
+  {
+    id:'hanoi',
+    icon:'🏙️',
+    label:'Ăn chơi Hà Nội',
+    desc:'Khám phá góc phố, quán ngon, cafe xinh',
+    img:'https://images.unsplash.com/photo-1555921015-5532091f6026?w=600&q=80',
+    places:[
+      { emoji:'☕', name:'Cafe Giang – Cà phê trứng huyền thoại' },
+      { emoji:'🍜', name:'Bún chả Hương Liên – Bún chả Obama' },
+      { emoji:'🌃', name:'Phố đi bộ Hồ Gươm buổi tối' },
+      { emoji:'🍦', name:'Kem Tràng Tiền & dạo Bờ Hồ' },
+      { emoji:'📸', name:'Chụp ảnh phố cổ 36 phố phường' },
+    ]
+  },
+  {
+    id:'picnic',
+    icon:'🧺',
+    label:'Picnic lãng mạn',
+    desc:'Trải thảm, ăn nhẹ, ngắm thiên nhiên',
+    img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
+    places:[
+      { emoji:'🌸', name:'Công viên Thống Nhất – rộng, yên tĩnh' },
+      { emoji:'🏞️', name:'Hồ Tây – ngắm hoàng hôn cực đẹp' },
+      { emoji:'🌿', name:'Công viên Yên Sở – không gian xanh mát' },
+      { emoji:'🎋', name:'Vườn hoa Lý Thái Tổ – trung tâm, tiện' },
+      { emoji:'🧁', name:'Mang theo bánh mì, trái cây, trà đá' },
+    ]
+  },
+  {
+    id:'daytrip',
+    icon:'🚗',
+    label:'Du lịch trong ngày',
+    desc:'Thoát khỏi Hà Nội, khám phá nơi mới',
+    img:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80',
+    places:[
+      { emoji:'⛩️', name:'Chùa Hương – ~70km, thiên nhiên hùng vĩ' },
+      { emoji:'🏞️', name:'Tam Đảo – ~85km, mây mù lãng mạn' },
+      { emoji:'⛰️', name:'Ba Vì – ~60km, đồi núi, café view đẹp' },
+      { emoji:'🌊', name:'Đồ Sơn – ~120km, biển gần nhất HN' },
+      { emoji:'🏯', name:'Ninh Bình – ~90km, Tràng An tuyệt đẹp' },
+    ]
+  },
+];
+
+function initPage6() {
+  // Render dresscode swatches
+  const grid = document.getElementById('colorGrid');
+  grid.innerHTML = '';
+  dresscodeColors.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = c.hex;
+    el.style.border = `2.5px solid ${c.border}`;
+    el.innerHTML = `
+      <span class="swatch-emoji">${c.emoji}</span>
+      <span class="swatch-name" style="color:${c.text}">${c.name}</span>
+    `;
+    el.onclick = () => selectColor(c, el);
+    grid.appendChild(el);
+  });
+
+  // Render date idea cards
+  const wrap = document.getElementById('vibeWrap');
+  wrap.innerHTML = '';
+  dateIdeas.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'vibe-card';
+    card.id = 'vibe-' + d.id;
+    card.innerHTML = `
+      <div class="vibe-img-wrap">
+        <img src="${d.img}" alt="${d.label}" loading="lazy" />
+        <div class="vibe-overlay">
+          <span class="vibe-icon">${d.icon}</span>
+        </div>
+      </div>
+      <div class="vibe-body">
+        <div class="vibe-label">${d.icon} ${d.label}</div>
+        <div class="vibe-desc">${d.desc}</div>
+        <ul class="vibe-list">
+          ${d.places.map(p=>`<li>${p.emoji} ${p.name}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+    card.onclick = () => selectVibe(d.id, card);
+    wrap.appendChild(card);
+  });
+}
+
+function selectColor(c, el) {
+  selectedColor = c;
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('swatch-active'));
+  el.classList.add('swatch-active');
+  document.getElementById('colorPicked').textContent = `${c.emoji} ${c.name} — màu thật xinh!`;
+  document.getElementById('colorPicked').style.display = 'block';
+  checkSummary();
+}
+
+function selectVibe(id, card) {
+  selectedVibe = id;
+  document.querySelectorAll('.vibe-card').forEach(c => c.classList.remove('vibe-active'));
+  card.classList.add('vibe-active');
+  checkSummary();
+}
+
+function checkSummary() {
+  if (selectedColor && selectedVibe) {
+    const vibe = dateIdeas.find(d => d.id === selectedVibe);
+    const sumEl = document.getElementById('planSummary');
+    sumEl.style.display = 'block';
+    sumEl.innerHTML = `
+      <div class="plan-heart">💝</div>
+      <div class="plan-title">Kế hoạch của chúng mình!</div>
+      <div class="plan-row">
+        <span class="plan-dot" style="background:${selectedColor.hex}; border:2px solid ${selectedColor.border};"></span>
+        <span>Dresscode: <b>${selectedColor.emoji} ${selectedColor.name}</b></span>
+      </div>
+      <div class="plan-row">
+        <span class="plan-icon-sm">${vibe.icon}</span>
+        <span>Hoạt động: <b>${vibe.label}</b></span>
+      </div>
+      <div class="plan-note">Anh sẽ sắp xếp mọi thứ, em chỉ cần có mặt thôi nhé 💕</div>
+    `;
+    sumEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Email 2: gửi lựa chọn dresscode + hoạt động
+    const thoiDiem = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+    const chiTiet  = vibe.places.map(p => `  ${p.emoji} ${p.name}`).join('\n');
+    sendEmail({
+      subject:   `💌 Cô ấy đã chọn xong kế hoạch hẹn hò!`,
+      thong_bao: `Cô ấy đã chọn xong — chuẩn bị đi thôi nào! 🎉`,
+      thoi_diem: thoiDiem,
+      dresscode: `${selectedColor.emoji} ${selectedColor.name}`,
+      hoat_dong: `${vibe.icon} ${vibe.label} — ${vibe.desc}`,
+      chi_tiet:  `Các địa điểm gợi ý:\n${chiTiet}`,
+    });
+  }
+}
+
+// CONFETTI
+function launchConfetti() {
+  const colors = ['#e91e63','#f48fb1','#fce4ec','#ff80ab','#ff4081','#fff','#c2185b','#ffccdd'];
+  for (let i = 0; i < 130; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      const size = 6 + Math.random() * 10;
+      el.style.cssText = `
+        left: ${Math.random() * 100}vw; top: -20px;
+        width: ${size}px; height: ${size}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '3px'};
+        animation-duration: ${2 + Math.random() * 3}s;
+        animation-delay: ${Math.random() * 1.5}s;
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }, i * 18);
+  }
+}
+</script>
+</body>
+</html>
